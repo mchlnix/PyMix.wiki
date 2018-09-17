@@ -83,8 +83,12 @@ After a decryption step, when removing the first random-data block, to keep the 
 
 To get the actual meaningful data separated from the added random data in the back after successful decryption is easy as well and does not necessitate knowledge about the number of encryption/decryption iterations performed. The amount of meaningful data must simply always be a set number of bytes, known to all participants. Everything beyond that can simply be discarded.
 
+A problem arises, when responses are sent back through the Mix chain by the ExitPoint. Since the ExitPoint has no relation to any crypthographic functions and simply takes plain text from the last Mix and sends plain text back to it, it does not know how many extra random bytes need to be appended so that the encryption step does not remove actual data from the end.
+
+But, since there needs to be a message, coming from the last mix, to create a channel and therefore the possibility to receive responses, which need random padding, the ExitPoint can simply remember the amount of bytes it cuts of the first mix message it receives (since it knows how long it actually needs to be) and append that number of random bytes to any response it sends back. This adds more information for the ExitPoint to handle, but enables it to participate in the encryption scheme, without having to receive any additional information.
+
 This method would increase the packet size and therefore bandwidth usage between the Entry-, ExitPoint and Mixes, but would keep size consistency without having to exchange IVs.
 
-Constant Size: Yes, **but unnecessary data is sent**  
+Constant Size: Yes, **but non-payload data is sent**  
 Data to exchange: 1, Key  
 Same Input different Output: Yes
