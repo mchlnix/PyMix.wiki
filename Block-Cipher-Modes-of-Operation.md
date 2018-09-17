@@ -70,7 +70,7 @@ To get the actual meaningful data separated from the added random data in the ba
 
 This method would increase the packet size and therefore bandwidth usage consistently between the Entry-, ExitPoint and Mixes.
 
-Constant Size: Yes, but unnecessary data is sent
+Constant Size: Yes, but unnecessary data is sent  
 Data to exchange: 1, Key  
 Changes Appearance: Yes  
 Same Input different Output: Yes
