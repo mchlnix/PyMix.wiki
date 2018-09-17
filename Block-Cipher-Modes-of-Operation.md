@@ -8,6 +8,24 @@ While this project is a learning exercise and is therefore not concerned with op
 
 Because of the nature of UDP transport, in which packets can get lost or be delivered out of order, it is difficult to use a stream cipher, since it would be potentionally get out of sync with its communication partner a lot and unnoticeably so. This is why different block ciphers are chosen to be used by the mixes.
 
+The most desirable block cipher has 3 attributes.
+
+### Constant Size
+
+Since the messages, that are sent through the mix chain should be indistinguishable from each other, it is important that they are the same length, when being sent out in a batch. Furthermore it is desirable, but not strictly necessary, for the messages to always be the same size, no matter where in the mix chain they are or which way through the mix chain they are traveling.
+
+### Data to Exchange
+
+Different Modes of operation have different input data, next to the plain text/cipher text. All of them use an initial shared secret, like a key, but some use other values like initialization vectors (IVs) or initial counter values (CTR) to introduce a source of randomness, that additionally transforms the cipher text in more or less unpredictable ways, between encryption steps, even when the plain text stays the same.
+
+While this additional transformation of the cipher text is necessary to hinder correlating repeated plain texts, exchanging additional data for every message is highly undesirable.
+
+The perfect mode of operation therefore does not need to exchange any data except the key.
+
+### Same Input, different output
+
+As previously stated it is necessary for identical plain text messages to have different cipher texts, when being sent over the network and through the mixes. Therefore, when using the perfect mode of operation, repeatedly encrypting the same plain text will result in different and not easily correlated cipher texts.
+
 ## Block Cipher Options
 
 ### [ECB - Electronic Code Book](https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation#ECB)
@@ -18,7 +36,6 @@ The downside to this is, that there is a 1:1 mapping of plain text to cipher tex
 
 Constant Size: Yes  
 Data to exchange: 1, Key  
-Changes Appearance: Yes  
 Same Input different Output: **No**
 
 
@@ -34,7 +51,6 @@ _Since the IV exchange is not supported yet, this version of CBC is not implemen
 
 Constant Size: Yes  
 Data to exchange: 2, Key, **IV**  
-Changes Appearance: Yes  
 Same Input different Output: Yes
 
 ### [CBCeIV ala DTLS - Cipher Block Chaining with explicit IV](https://crypto.stanford.edu/~nagendra/papers/dtls.pdf#page=6)
@@ -55,7 +71,6 @@ Using this mode of operation the messages of length `n` would come out of a mix 
 
 Constant Size: **No, but constant expansion**  
 Data to exchange: 1, Key  
-Changes Appearance: Yes  
 Same Input different Output: Yes
 
 ### CBCeIV with constant size
@@ -72,5 +87,4 @@ This method would increase the packet size and therefore bandwidth usage between
 
 Constant Size: Yes, **but unnecessary data is sent**  
 Data to exchange: 1, Key  
-Changes Appearance: Yes  
 Same Input different Output: Yes
