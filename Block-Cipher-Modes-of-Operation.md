@@ -8,6 +8,8 @@ While this project is a learning exercise and is therefore not concerned with op
 
 Because of the nature of UDP transport, in which packets can get lost or be delivered out of order, it is difficult to use a stream cipher, since it would be potentionally get out of sync with its communication partner a lot and unnoticeably so. This is why different block ciphers are chosen to be used by the mixes.
 
+It is however possible to use stream ciphers on the message level. Since messages will either arrive or not, a stream cipher over the length of a message is possible, although the advantages of stream ciphers - not bound by block sizes and self synchronization when data is lost - are not really all that advantagious.
+
 The most desirable block cipher has 3 attributes.
 
 ### Constant Size
@@ -92,3 +94,10 @@ This method would increase the packet size and therefore bandwidth usage between
 Constant Size: Yes, **but non-payload data is sent**  
 Data to exchange: 1, Key  
 Same Input different Output: Yes
+
+### CFB - Cipher Feedback
+
+TODO: Check if any advantages to CBC
+
+### CTR - Counter Mode
+
