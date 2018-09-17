@@ -60,17 +60,17 @@ Same Input different Output: Yes
 
 ### CBCeIV with constant size
 
-Since every encryption step increases the size of the data and every decryption step decreases it again, we lose the fact that messages size stay constant, no matter where in the chain they are or which direction they are traveling through the mix.
+Since every encryption step increases the size of the data and every decryption step decreases it again, we lose the fact that message sizes stay constant, no matter where in the chain they are or which direction they are traveling through the mix.
 
-This can be avoided by preparing the plain text in a special way. It can be assumed, that either the EntryPoint or the Mixes now how many encryption iterations they are going to use on the data they have. This means, that they can predict the increase of the message size that encryption operation will cause. Suppose, that the encryption operation not only adds a block of random data to the front of the message, but also removes one block from the end of it, to keep the message size constant. For that to be feasible and not lose data, the message would have to have as much random, disposable data at the end, as it will get added at the front. This is something the users of this encryption scheme can provide, since they know how many encryption iterations will be performed.
+This can be avoided by preparing the plain text in a special way. It can be assumed, that either the EntryPoint or the Mixes know how many encryption iterations they are going to use on the data they have. This means, that they can predict the increase of the message size that encryption operation will cause. Suppose, that the encryption operation not only adds a block of random data to the front of the message, but also removes one block from the end of it, to keep the message size constant. For that to be feasible and not lose data, the message would have to have as much random, disposable data at the end, as will be added to its front. This is something the users of this encryption scheme can provide, since they know how many encryption iterations will be performed.
 
 After a decryption step, when removing the first random-data block, to keep the size constant a block of random data can be added to the back as well. For this no prior knowledge is necessary, as long as the given data is in fact encrypted in the first place.
 
-To get the actual meaningful data separated from the added random data in the back is easy as well and does not necessitate knowledge about the number of encryption/decryption iterations performed. The amount of meaningful data must simply always be a set number of bytes. Everything beyond that can simply be discarded.
+To get the actual meaningful data separated from the added random data in the back after successful decryption is easy as well and does not necessitate knowledge about the number of encryption/decryption iterations performed. The amount of meaningful data must simply always be a set number of bytes, known to all participants. Everything beyond that can simply be discarded.
 
-This method would increase the packet size and therefore bandwidth usage consistently between the Entry-, ExitPoint and Mixes.
+This method would increase the packet size and therefore bandwidth usage between the Entry-, ExitPoint and Mixes, but would keep size consistency without having to exchange IVs.
 
-Constant Size: Yes, but unnecessary data is sent  
+Constant Size: Yes, **but unnecessary data is sent**  
 Data to exchange: 1, Key  
 Changes Appearance: Yes  
 Same Input different Output: Yes
