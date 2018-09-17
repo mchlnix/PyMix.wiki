@@ -101,3 +101,12 @@ TODO: Check if any advantages to CBC
 
 ### CTR - Counter Mode
 
+In Counter mode, instead of encrypting an IV or the plain text directly, a counter value is encrypted and the result XORed with the plain text to generate the cipher text. For any new plain text block the counter value is simply incremented.
+
+Since there is no IV and therefore no source of any randomness it is highly encouraged to start counting from a random point, unknown to the attacker. But that, again, leads to a value that has to be exchanged between the encryptor and the decryptor.
+
+Since the mix chain encrypts/decrypts the plain text many times, many different counter starts would have to be exchanged with many recipients.
+
+Constant Size: Yes  
+Data to exchange: 2, Key, **Counter_Start**  
+Same Input different Output: Yes
