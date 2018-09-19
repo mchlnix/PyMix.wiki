@@ -4,6 +4,8 @@ The problem of same plain texts therefore producing same cipher texts whenever t
 
 The challenge of not having to exchange any data other than the encryption keys to make this work is managed by CBC with explicit IV.
 
-All of this could be avoided, if the first message a the EntryPoint sends would be a kind of channel-initiation message. It could contain keys specific to the following communication, so that every channel had its own key space and IVs/counter start points for even more perceived randomness. It could also send with it data related to the cipher, for example necessary padding bytes.
+If we'd stipulate, that the first message to be sent over the channel would be an initialization message, it would be possible to encrypt the symmetric keys to be used with the channel with the asymmetric keys or preshared symmetric keys of the Mixes, so that, when decrypting it, these keys can be used for further messages.
 
 Aside from cryptographic information an initialization message could also contain data about the channel itself. The destination address for example, qualities of service etc.
+
+While it would be possible to send counter start points or IVs with the initialization message, that would mean, that we would set up a stream cipher, which is not feasable using UDP.
