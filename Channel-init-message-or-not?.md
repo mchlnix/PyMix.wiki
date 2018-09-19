@@ -8,4 +8,13 @@ If we'd stipulate, that the first message to be sent over the channel would be a
 
 Aside from cryptographic information an initialization message could also contain data about the channel itself. The destination address for example, qualities of service etc.
 
-While it would be possible to send counter start points or IVs with the initialization message, that would mean, that we would set up a stream cipher, which is not feasable using UDP.
+While it would be possible to send counter start points or IVs with the initialization message, that would mean, that we would set up a stream cipher, which is feasible using UDP.
+
+Possible Information:
+
+- Destination Address
+- Symmetric encryption keys
+- Type of block cipher
+- Padding from Block Cipher
+- Fragment size, if not default
+- Quality of Service characteristics
