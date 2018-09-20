@@ -9,7 +9,7 @@ If we'd stipulate, that the first message to be sent over the channel would be a
 
 Aside from cryptographic information an initialization message could also contain data about the channel itself. The destination address for example, qualities of service etc.
 
-While it would be possible to send counter start points or IVs with the initialization message, that would mean, that we would set up a stream cipher, which is feasible using UDP.
+While it would be possible to send counter start points or IVs with the initialization message, that would mean, that we would set up a stream cipher, which isn't feasible using UDP.
 
 Possible Information:
 
@@ -26,3 +26,7 @@ Since the channel establishment message has to be sent before the others to esta
 Therefore it can not be assumed that the first message a mix or exit point gets from a channel is the channel initialization message. A possible solution would be a field identifying channel init and normal messages, but that would have to be before decryption.
 
 Another way could be to check for sane values, when decrypting. Like a leading byte of 0s. That would leave a statistical chance open for false positives, though.
+
+### Approach 1: Wait for the channel initialization
+
+It is feasible to sent a channel initialization method from the EntryPoint through the Mixes to the ExitPoint, containing keys and information as stated above and for the ExitPoint to send an "established" reply to the EntryPoint. This would mean that communication would have an initial waiting period, while the messages get delivered and maybe more, if a packet would be dropped.
