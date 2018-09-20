@@ -18,3 +18,10 @@ Possible Information:
 - Padding from Block Cipher
 - Fragment size, if not default
 - Quality of Service characteristics
+
+##Order problem
+Since the channel establishment message has to be sent before the others to establish the destination address, it could conflict with reordering of the underlying UDP packets based on the normal chance of dropping and reordering packets and the mix servers functionality itself.
+
+Therefore it can not be assumed that the first message a mix or exit point gets from a channel is the channel initialization message. A possible solution would be a field identifying channel init and normal messages, but that would have to be before decryption.
+
+Another way could be to check for sane values, when decrypting. Like a leading byte of 0s. That would leave a statistical chance open for mistakes, though.
