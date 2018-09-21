@@ -105,7 +105,11 @@ In Counter mode, instead of encrypting an IV or the plain text directly, a count
 
 Since there is no IV and therefore no source of any randomness it is highly encouraged to start counting from a random point, unknown to the attacker. But that, again, leads to a value that has to be exchanged between the encryptor and the decryptor.
 
-Since the mix chain encrypts/decrypts the plain text many times, many different counter starts would have to be exchanged with many recipients.
+Since the mix chain encrypts/decrypts the plain text many times, many different counter starts would have to be exchanged with many recipients, meaning, that the CTR start would have to be sent with every new mix fragment as is the explicit IV, for example.
+
+If the CTR starts are incremented in a predictable way, then this could also be used to detect replay attacks. The CTR value could be used as a sequence number in a way that the fragment header already does, only encrypted. The largest CTR + the n values below it would be accepted and only then checked if they were received already. 
+
+This would leave the possibility open for an attacker to also predict future CTR values and send messages with them to the Mix first, making the real ones bounce. How much of a problem this denial of service is, when the attacker is strong enough to change CTR values or inject own packets needs to be looked at.
 
 Constant Size: Yes  
 Data to exchange: 2, Key, **Counter_Start**  
