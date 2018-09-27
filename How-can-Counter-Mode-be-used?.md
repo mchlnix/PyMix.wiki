@@ -14,14 +14,14 @@ Should Mixes use the same CTR start values for sending messages to a client, tha
 
 New Channel Init Message:
 
-      Dest. IP
-      Dest. Port
-      Channel Key 3
-      CTR Seed 00000000
+        Dest. IP
+        Dest. Port
+        Channel Key 3
+        CTR Seed 00000000
+        CTR Seed Mix2-Mix3
+      Channel Key 2
       CTR Seed Mix2-Mix3
-    Channel Key 2
-    CTR Seed Mix2-Mix3
+      CTR Seed Mix1-Mix2
+    Channel Key 1
     CTR Seed Mix1-Mix2
-  Channel Key 1
-  CTR Seed Mix1-Mix2
-  CTR Seed Client-Mix1
+    CTR Seed Client-Mix1
